@@ -17,4 +17,12 @@ spec:
         - name: api
           image: nathansegers/01-fastapi-2022
           ports:
-            - containerPort: 8000
+            - containerPort: 80   
+          volumeMounts:
+            - name: api-storage
+              mountPath: /mnt/data/storage
+
+      volumes:
+        - name: api-storage
+          persistentVolumeClaim:
+            claimName: pvc-database

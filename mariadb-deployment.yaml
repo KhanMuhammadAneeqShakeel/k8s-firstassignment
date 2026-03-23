@@ -23,3 +23,13 @@ spec:
               value: rootpassword
             - name: MYSQL_DATABASE
               value: mydb
+
+        
+          volumeMounts:
+            - name: db-storage
+              mountPath: /var/lib/mysql
+
+      volumes:
+        - name: db-storage
+          persistentVolumeClaim:
+            claimName: pvc-database
